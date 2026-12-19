@@ -1,0 +1,11 @@
+EmployeeId,Alias,GivenName,Surname,Department,JobTitle,UsageLocation
+LAB-001,lab.alex.morgan,Alex,Morgan,Finance,Finance Analyst,GB
+LAB-002,lab.priya.shah,Priya,Shah,Finance,Accounts Assistant,GB
+LAB-003,lab.ben.clarke,Ben,Clarke,Finance,Payroll Officer,GB
+LAB-004,lab.ellie.brooks,Ellie,Brooks,IT,Service Desk Analyst,GB
+LAB-005,lab.sam.reed,Sam,Reed,IT,Systems Administrator,GB
+LAB-006,lab.noor.khan,Noor,Khan,IT,Support Engineer,GB
+LAB-007,lab.owen.ellis,Owen,Ellis,Operations,Operations Manager,GB
+LAB-008,lab.maya.chen,Maya,Chen,Operations,Project Officer,GB
+LAB-009,lab.leo.hughes,Leo,Hughes,Operations,Facilities Coordinator,GB
+LAB-010,lab.ava.ross,Ava,Ross,Operations,Operations Assistant,GB
