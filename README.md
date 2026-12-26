@@ -25,6 +25,16 @@ Two accounts tested different failure modes:
 - **LAB-001: overlapping access.** The pilot account belonged to Finance and Acquisition. A legacy dynamic group also picked it up in the source tenant. I excluded that group from the migration and verified that the target account had exactly the two intended direct memberships.
 - **LAB-010: no group memberships.** I inventoried users independently of groups. That kept this account in scope even though it appeared in none of the three membership lists.
 
+### Negative test: correct count, wrong member
+
+I replaced `LAB-002` with `LAB-010` in a private copy of the expected
+Finance membership list. Both lists still contained three members.
+
+The Test-MembershipMismatch.ps1 correctly
+flagged `LAB-010` as missing from the live target and `LAB-002` as
+unexpected. These were the only two exceptions. The original source
+snapshot still matched the target.
+
 ## How the migration worked
 
 I used two separate Microsoft Entra workforce tenants: an Entra ID Free source and a Microsoft 365 Business Basic trial target. The workflow used PowerShell 7 and the Microsoft Graph PowerShell SDK. Each target account received a new object ID and kept its sign-in alias under the target tenant's initial domain.
