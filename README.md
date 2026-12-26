@@ -46,6 +46,8 @@ I used two separate Microsoft Entra workforce tenants: an Entra ID Free source a
 
 ## Reproducing the lab
 
+The scripts are deliberately scoped to the supplied fictional dataset. [Source setup](scripts/Initialise-Source.ps1) writes to the source directory; [discovery](scripts/Export-SourceInventory.ps1) reads the selected objects only. Neither step is a tenant-wide assessment.
+
 Start with the [migration runbook](docs/migration-runbook.md) and [risk register](docs/risk-register.md). Use two authorised lab tenants with separate administrator accounts. Check the target domain and preview the proposed changes before using `-Apply` in the [pilot](scripts/Invoke-MigrationPilot.ps1) or batch script.
 
 The [fixtures](fixtures/) contain fictional data. Keep actual tenant exports, mapping files, credentials, execution journals and detailed exceptions outside the repository. Retain the private journals for validation and recovery.
