@@ -6,7 +6,7 @@ Ratings are qualitative estimates of impact, not measured probabilities. The lab
 | --- | --- | --- | --- |
 | Writes go to the wrong tenant | High | Confirm tenant ID and initial domain against the plan and journal before any write. Stop on a mismatch. | Target checks passed. |
 | A proposed UPN, employee ID, group name or alias collides | High | Check identifiers before creation. Require the recorded target ID before reusing a pilot object. Do not overwrite an unexpected match. | No conflicts reported. A deliberate collision was not tested. |
-| An old dynamic group extends access beyond the lab | High | Limit the migration to the three assigned groups. Review the original MAM scope separately before changing processing again. | Observed in source. Excluded from migration. Source follow-up remains open. |
+| An old dynamic group extends access beyond the lab | High | Limit the migration to the three assigned groups. Review the original MAM scope separately before changing processing again. | Dynamic membership processing intentionally left paused. The legacy MAM group remains outside migration scope. |
 | Group counts hide a wrong member or a user is omitted | High | Compare exact pairs, enumerate all users and check the account with no planned groups. | 11 pairs verified, no missing or unexpected pairs. |
 | A partial run leaves unrecorded objects | High | Preserve journals. Compare live object IDs with the last completed action. Stop before retrying an ambiguous write. | No discrepancies reported. Recovery not exercised. |
 | A target account becomes usable prematurely | High | Create users disabled and validate account state separately from copied attributes. | All 10 disabled at validation. |
