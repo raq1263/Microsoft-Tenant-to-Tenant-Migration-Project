@@ -1,6 +1,14 @@
 # Rollback plan
 
-**Status: documented, not executed.** The validated environment is the retained lab state. Do not remove accounts or groups to complete documentation.
+**Status: offline scope check passed. No live rollback was performed.**
+
+The ../scripts/Test-RollbackScope.ps1 confirmed
+that the batch accounted for 9 users, 1 group and 9 memberships.
+The pilot accounted for 1 user, 2 groups and 2 memberships.
+
+Finance and Acquisition were created during the pilot. A batch-only
+rollback would remove the memberships added during the batch but retain
+both groups. The test did not check for new dependencies in the live tenant.
 
 ## Trigger and containment
 
