@@ -2,13 +2,9 @@
 
 **Status: offline scope check passed. No live rollback was performed.**
 
-The ../scripts/Test-RollbackScope.ps1 confirmed
-that the batch accounted for 9 users, 1 group and 9 memberships.
-The pilot accounted for 1 user, 2 groups and 2 memberships.
+The [offline scope check](../scripts/Test-RollbackScope.ps1) reconciled the private journals with the migration plan and membership fixture. The batch accounted for 9 users, 1 group and 9 memberships. The pilot accounted for 1 user, 2 groups and 2 memberships.
 
-Finance and Acquisition were created during the pilot. A batch-only
-rollback would remove the memberships added during the batch but retain
-both groups. The test did not check for new dependencies in the live tenant.
+The pilot created Finance and Acquisition. A batch-only reversal would remove the memberships added to those groups during the batch, but retain both groups and the pilot memberships. The check did not inspect the live tenant for new dependencies.
 
 ## Trigger and containment
 
@@ -32,6 +28,6 @@ The completed batch recorded nine new users, one group and nine memberships. In 
 5. Recheck the selected target accounts remain disabled and have no dependencies. Remove only approved, migration-created accounts by recorded target ID. Do not permanently purge deleted objects. Record the UTC time, action, result and any exception in a separate private log.
 6. Compare the live state with the selected boundary above. For batch-only reversal, verify the retained pilot by ID and confirm the batch objects are absent. For full reversal, confirm all selected IDs are absent from the active directory and verify pre-existing objects against available evidence. The full migration validator should not be expected to pass after intentional reversal.
 
-## Source follow-up
+## Source MAM decision
 
-The source dynamic MAM group was paused during setup. Treat its restoration as a separate decision, not a side effect of rollback. Review licensing, the rule, current members and dependent policies before resuming. Matching lab accounts may be added when evaluation resumes. Record the decision separately.
+The legacy mobile application management (MAM) group remains outside the migration. Dynamic membership processing was intentionally left paused. Neither rollback scope changes that decision. Before any future resumption, review licensing, the rule, existing members and dependent policies. Matching lab accounts may be added when evaluation resumes.

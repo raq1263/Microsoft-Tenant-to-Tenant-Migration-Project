@@ -19,6 +19,15 @@ The expected direct membership counts were 5 for Acquisition, 3 for Finance and 
 
 The user comparison covered the mapped UPN, employee ID, display name, given name, surname, department, job title, usage location, member type and blocked sign-in. The group checks covered names, aliases and security group settings.
 
+## Follow-up tests
+
+These checks used separate test inputs. They do not change the original [validation result](post-migration-validation.md).
+
+| Test | What changed | Observed result |
+| --- | --- | --- |
+| [Membership mismatch](../scripts/Test-MembershipMismatch.ps1) | In a private copy of the expected Finance list, `LAB-010` replaced `LAB-002`. Both lists still had three members. | Passed. The validator reported only `LAB-010` missing and `LAB-002` unexpected relative to the altered list. |
+| [Rollback scope](../scripts/Test-RollbackScope.ps1) | No directory changes. The test compared the creation and membership journals with the plan and fixtures. | Passed. The batch accounted for 9 users, 1 group and 9 memberships. The pilot accounted for 1 user, 2 groups and 2 memberships. |
+
 ## What remains untested
 
-The comparison is limited to the exported source snapshot and selected target groups. It does not show that the source remained unchanged after export, that users could sign in or that no other access exists. No deliberate conflict injection, failure recovery or rollback exercise is claimed.
+The comparison covers a saved source snapshot and three target groups. It does not establish that the source remained unchanged after export, that users could sign in or that they had no other access. The membership mismatch test did not simulate a target UPN or employee ID collision. Recovery from a partial write and live rollback were not tested. See the [rollback plan](rollback-plan.md) for the checks required before any reversal.

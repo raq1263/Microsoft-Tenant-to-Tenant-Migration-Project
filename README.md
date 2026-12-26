@@ -1,8 +1,8 @@
 # Microsoft Entra tenant-to-tenant identity migration lab
 
-In this acquisition scenario, I used Microsoft Graph PowerShell to recreate employee accounts and assigned security groups in a second Microsoft 365 tenant. The key question was whether each employee would have the intended group memberships without inheriting unrelated access from the acquired business.
+I simulated an acquisition using two independent Microsoft Entra workforce tenants. The acquiring company needed to recreate employee accounts and assigned security groups without carrying over unrelated access from the source directory.
 
-**Validation passed:** 10 users, 3 security groups and 11 direct memberships matched the source baseline, with no missing or unexpected memberships. All 10 target accounts remained disabled by design.
+**Result:** I verified 10 accounts, 3 assigned security groups and all 11 direct memberships against the source snapshot. No memberships were missing or unexpected in the three groups. All 10 accounts remained disabled, so this result covers provisioning rather than sign-in.
 
 [Architecture and design decisions](docs/migration-overview.md) | [Execution record](docs/execution-record.md) | [Validation report](docs/post-migration-validation.md)
 
@@ -23,17 +23,13 @@ A group can have the right number of members and still contain the wrong people.
 Two accounts tested different failure modes:
 
 - **LAB-001: overlapping access.** The pilot account belonged to Finance and Acquisition. A legacy dynamic group also picked it up in the source tenant. I excluded that group from the migration and verified that the target account had exactly the two intended direct memberships.
-- **LAB-010: no group memberships.** I inventoried users independently of groups. That kept this account in scope even though it appeared in none of the three membership lists.
+- **LAB-010: no in-scope group memberships.** I inventoried users independently of groups. That kept this account in scope even though it appeared in none of the three membership lists.
 
 ### Negative test: correct count, wrong member
 
-I replaced `LAB-002` with `LAB-010` in a private copy of the expected
-Finance membership list. Both lists still contained three members.
+I replaced `LAB-002` with `LAB-010` in a private copy of the expected Finance membership list. The altered list and the live group each had three members. A count alone would have passed.
 
-The Test-MembershipMismatch.ps1 correctly
-flagged `LAB-010` as missing from the live target and `LAB-002` as
-unexpected. These were the only two exceptions. The original source
-snapshot still matched the target.
+The [membership mismatch test](scripts/Test-MembershipMismatch.ps1) detected exactly two differences against the altered copy: `LAB-010` was missing from the target and `LAB-002` was unexpected. Neither tenant nor the original export changed. The original validation result remained at **zero exceptions**.
 
 ## How the migration worked
 
@@ -58,4 +54,4 @@ The [fixtures](fixtures/) contain fictional data. Keep actual tenant exports, ma
 
 This project demonstrates **identity recreation and membership validation**, not a full Microsoft 365 cutover. It did not migrate passwords, MFA registrations, Conditional Access or Intune policies, mailboxes, OneDrive files, SharePoint sites or Teams content. It did not configure native cross-tenant synchronisation or test end-user sign-in.
 
-The comparison used a saved source snapshot, not a continuous check for later changes. The [rollback plan](docs/rollback-plan.md) describes how to reverse the batch separately from the pilot. I documented the procedure but did not execute it.
+The comparison used a saved source snapshot, not a continuous check for later changes. The [rollback plan](docs/rollback-plan.md) describes how to reverse the batch separately from the pilot. The [offline scope check](scripts/Test-RollbackScope.ps1) distinguished the batch changes from the pilot. I did not perform a live rollback.

@@ -26,7 +26,7 @@ flowchart TD
   V --> X["Private exception details"]
 ```
 
-The arrows show separate script runs, not a persistent synchronisation connection. The source was populated during lab setup. The migration itself read the source inventory and provisioned new objects in the target.
+The arrows show separate script runs, not a persistent synchronisation connection. The assessment reads the target before provisioning. Validation reads it again after provisioning. The source was populated during lab setup. The migration itself read the source inventory and provisioned new objects in the target.
 
 ## Design decisions
 
@@ -39,4 +39,4 @@ The arrows show separate script runs, not a persistent synchronisation connectio
 
 See the [execution record](execution-record.md), [runbook](migration-runbook.md), [risk register](risk-register.md) and [rollback plan](rollback-plan.md).
 
-This lab did not test sign-in, password or MFA transfer, native cross-tenant synchronisation, policy migration, domain transfer, mailbox or file migration, Teams content, live cutover or source retirement. No Microsoft 365 groups were included in the verified totals. The rollback plan is documented, not executed.
+This lab did not test sign-in, password or MFA transfer, native cross-tenant synchronisation, policy migration, domain transfer, mailbox or file migration, Teams content, live cutover or source retirement. No Microsoft 365 groups were included in the verified totals. The [offline scope check](../scripts/Test-RollbackScope.ps1) passed. No live rollback was performed.
